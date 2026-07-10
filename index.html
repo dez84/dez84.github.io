@@ -1,0 +1,473 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Desmoine Smith — Data Governance &amp; Data Analyst</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600;700&family=IBM+Plex+Sans:wght@400;500;600&display=swap');
+
+  :root {
+    --ink: #0F2438;
+    --panel: #16324F;
+    --panel-line: #234867;
+    --line: #8FD3E8;
+    --line-dim: #4C7A96;
+    --brass: #C9932E;
+    --paper: #EDEFF2;
+    --muted: #9FB1C2;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--ink);
+    background-image:
+      linear-gradient(var(--panel-line) 1px, transparent 1px),
+      linear-gradient(90deg, var(--panel-line) 1px, transparent 1px);
+    background-size: 48px 48px;
+    background-attachment: fixed;
+    color: var(--paper);
+    font-family: 'IBM Plex Sans', sans-serif;
+    line-height: 1.6;
+  }
+
+  a { color: var(--line); }
+
+  .mono { font-family: 'IBM Plex Mono', monospace; }
+
+  .eyebrow {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 0.75rem;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--brass);
+    margin-bottom: 0.75rem;
+  }
+
+  .wrap {
+    max-width: 920px;
+    margin: 0 auto;
+    padding: 0 24px;
+  }
+
+  /* --- Title block, styled like an engineering drawing's corner stamp --- */
+  header.titleblock {
+    border-bottom: 1px solid var(--line-dim);
+    padding: 18px 0;
+  }
+  .titleblock-inner {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 0.7rem;
+    color: var(--muted);
+    letter-spacing: 0.05em;
+  }
+  .titleblock-inner span.name { color: var(--paper); font-weight: 600; }
+
+  /* --- Hero --- */
+  .hero {
+    padding: 90px 0 70px;
+  }
+  .hero h1 {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: clamp(2.1rem, 5vw, 3.2rem);
+    font-weight: 700;
+    line-height: 1.15;
+    letter-spacing: -0.01em;
+    max-width: 14ch;
+  }
+  .hero .role {
+    margin-top: 18px;
+    font-size: 1.15rem;
+    color: var(--muted);
+    max-width: 46ch;
+  }
+  .hero .tagline {
+    margin-top: 24px;
+    font-size: 1.05rem;
+    max-width: 56ch;
+    color: var(--paper);
+  }
+
+  .cta-row {
+    margin-top: 34px;
+    display: flex;
+    gap: 14px;
+    flex-wrap: wrap;
+  }
+  .btn {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 0.85rem;
+    letter-spacing: 0.03em;
+    padding: 12px 22px;
+    border: 1px solid var(--line);
+    border-radius: 2px;
+    text-decoration: none;
+    color: var(--paper);
+    transition: background 0.15s ease, color 0.15s ease;
+  }
+  .btn:hover { background: var(--line); color: var(--ink); }
+  .btn.primary { background: var(--brass); border-color: var(--brass); color: var(--ink); font-weight: 600; }
+  .btn.primary:hover { background: #dba53a; }
+
+  /* --- Signature: animated schema diagram --- */
+  .schema-wrap {
+    margin-top: 60px;
+    display: flex;
+    justify-content: center;
+  }
+  svg.schema { width: 100%; max-width: 640px; height: auto; }
+  .schema-line {
+    stroke: var(--line-dim);
+    stroke-width: 1.5;
+    fill: none;
+    stroke-dasharray: 300;
+    stroke-dashoffset: 300;
+    animation: draw 1.6s ease forwards;
+  }
+  .schema-node rect {
+    fill: var(--panel);
+    stroke: var(--line);
+    stroke-width: 1.5;
+    opacity: 0;
+    animation: appear 0.5s ease forwards;
+  }
+  .schema-node text {
+    fill: var(--paper);
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 12px;
+    opacity: 0;
+    animation: appear 0.5s ease forwards;
+  }
+  .schema-node.fact rect { stroke: var(--brass); }
+  @keyframes draw { to { stroke-dashoffset: 0; } }
+  @keyframes appear { to { opacity: 1; } }
+
+  /* --- Sections --- */
+  section { padding: 60px 0; border-top: 1px solid var(--panel-line); }
+  section h2 {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 1.4rem;
+    margin-bottom: 28px;
+  }
+
+  .about p { max-width: 68ch; color: var(--paper); margin-bottom: 16px; }
+
+  /* --- Project cards --- */
+  .projects-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+  }
+  @media (max-width: 700px) { .projects-grid { grid-template-columns: 1fr; } }
+
+  .project-card {
+    background: var(--panel);
+    border: 1px solid var(--panel-line);
+    border-radius: 3px;
+    padding: 24px;
+    display: flex;
+    flex-direction: column;
+  }
+  .project-card .stamp {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 0.7rem;
+    color: var(--brass);
+    letter-spacing: 0.08em;
+    margin-bottom: 10px;
+  }
+  .project-card h3 { font-size: 1.15rem; margin-bottom: 10px; }
+  .project-card p { color: var(--muted); font-size: 0.95rem; flex-grow: 1; }
+  .project-card .arch {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 0.78rem;
+    color: var(--line-dim);
+    margin: 14px 0;
+    line-height: 1.7;
+    border-left: 2px solid var(--line-dim);
+    padding-left: 12px;
+  }
+  .project-card a.repo-link {
+    margin-top: 12px;
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 0.85rem;
+    text-decoration: none;
+  }
+  .project-card a.repo-link:hover { text-decoration: underline; }
+
+  /* --- Skills legend, styled like a diagram legend --- */
+  .legend {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 24px;
+  }
+  .legend-group .eyebrow { margin-bottom: 10px; }
+  .legend-group ul { list-style: none; }
+  .legend-group li {
+    font-size: 0.92rem;
+    color: var(--paper);
+    padding: 5px 0 5px 18px;
+    position: relative;
+    border-bottom: 1px dotted var(--panel-line);
+  }
+  .legend-group li::before {
+    content: "";
+    position: absolute;
+    left: 0; top: 12px;
+    width: 8px; height: 1px;
+    background: var(--line);
+  }
+
+  /* --- Timeline --- */
+  .timeline-item {
+    display: grid;
+    grid-template-columns: 140px 1fr;
+    gap: 20px;
+    padding: 16px 0;
+    border-bottom: 1px dotted var(--panel-line);
+  }
+  .timeline-item .dates {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 0.78rem;
+    color: var(--muted);
+  }
+  .timeline-item h4 { font-size: 1rem; margin-bottom: 4px; }
+  .timeline-item p { color: var(--muted); font-size: 0.92rem; }
+
+  footer {
+    padding: 50px 0 60px;
+    text-align: center;
+  }
+  footer .contact-links {
+    display: flex;
+    gap: 20px;
+    justify-content: center;
+    flex-wrap: wrap;
+    margin-top: 18px;
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 0.9rem;
+  }
+  footer .contact-links a { text-decoration: none; }
+  footer .contact-links a:hover { text-decoration: underline; }
+  footer .fine { margin-top: 30px; color: var(--muted); font-size: 0.72rem; font-family: 'IBM Plex Mono', monospace; }
+</style>
+</head>
+<body>
+
+<header class="titleblock">
+  <div class="wrap titleblock-inner">
+    <span>DRAWN BY: <span class="name">D. SMITH</span></span>
+    <span>SHEET: 01 / 01</span>
+    <span>SCALE: N/A</span>
+    <span id="rev-date">REV: —</span>
+  </div>
+</header>
+
+<section class="hero wrap">
+  <div class="eyebrow">Data Governance · Data Analyst</div>
+  <h1>Before you can trust a dashboard, you have to trust the data.</h1>
+  <p class="role">Desmoine Smith — data professional across healthcare and federal environments. Active Secret Clearance. ISO 27001 Lead Auditor.</p>
+  <p class="tagline">I work on the layer most dashboards skip: data quality, validation, and metadata standards — the checks that catch bad data before it becomes a wrong answer. Then I build the pipelines and reporting on top of it.</p>
+
+  <div class="cta-row">
+    <a class="btn primary" href="https://github.com/dez84" target="_blank" rel="noopener">View GitHub ↗</a>
+    <a class="btn" href="mailto:dsmith2284@gmail.com">Email Me</a>
+    <a class="btn" href="https://www.linkedin.com/in/desmoine-smith" target="_blank" rel="noopener">LinkedIn ↗</a>
+  </div>
+
+  <div class="schema-wrap">
+    <svg class="schema" viewBox="0 0 640 340" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <!-- connecting lines -->
+      <path class="schema-line" d="M 320 170 L 150 60" style="animation-delay:0.1s"/>
+      <path class="schema-line" d="M 320 170 L 490 60" style="animation-delay:0.25s"/>
+      <path class="schema-line" d="M 320 170 L 150 280" style="animation-delay:0.4s"/>
+      <path class="schema-line" d="M 320 170 L 490 280" style="animation-delay:0.55s"/>
+      <path class="schema-line" d="M 320 170 L 320 30" style="animation-delay:0.7s"/>
+
+      <!-- fact table (center) -->
+      <g class="schema-node fact" style="animation-delay:0.9s">
+        <rect x="255" y="140" width="130" height="60" rx="2" style="animation-delay:0.9s"/>
+        <text x="320" y="165" text-anchor="middle" style="animation-delay:1.1s">fact_metrics</text>
+        <text x="320" y="182" text-anchor="middle" font-size="10" fill="#9FB1C2" style="animation-delay:1.1s">grain: 1 row / event</text>
+      </g>
+
+      <!-- dimension tables -->
+      <g class="schema-node" style="animation-delay:1s">
+        <rect x="85" y="30" width="130" height="44" rx="2" style="animation-delay:1s"/>
+        <text x="150" y="57" text-anchor="middle" style="animation-delay:1.15s">dim_market</text>
+      </g>
+      <g class="schema-node" style="animation-delay:1.05s">
+        <rect x="425" y="30" width="130" height="44" rx="2" style="animation-delay:1.05s"/>
+        <text x="490" y="57" text-anchor="middle" style="animation-delay:1.2s">dim_entity</text>
+      </g>
+      <g class="schema-node" style="animation-delay:1.1s">
+        <rect x="85" y="256" width="130" height="44" rx="2" style="animation-delay:1.1s"/>
+        <text x="150" y="283" text-anchor="middle" style="animation-delay:1.25s">dim_date</text>
+      </g>
+      <g class="schema-node" style="animation-delay:1.15s">
+        <rect x="425" y="256" width="130" height="44" rx="2" style="animation-delay:1.15s"/>
+        <text x="490" y="283" text-anchor="middle" style="animation-delay:1.3s">dim_source</text>
+      </g>
+      <g class="schema-node" style="animation-delay:1.2s">
+        <rect x="255" y="0" width="130" height="34" rx="2" style="animation-delay:1.2s"/>
+        <text x="320" y="21" text-anchor="middle" style="animation-delay:1.35s">dim_owner</text>
+      </g>
+    </svg>
+  </div>
+</section>
+
+<section class="about wrap">
+  <h2>// About</h2>
+  <p>My most recent role was Data Governance Engineer — building metadata catalogs, data quality checks, and classification standards for a large healthcare data environment. That's the thread through most of my work: before a number on a dashboard can be trusted, someone has to validate the data feeding it, define what each field actually means, and catch the bad records before they become a wrong answer.</p>
+  <p>I've built that discipline across healthcare and DoD environments — a data dictionary and metadata registry spanning 200+ enterprise assets, automated data quality profiling and validation scripts, and STIG-style control tracking for a cybersecurity team. I bring the same rigor into the pipelines and dashboards I build on top of that foundation: dbt tests, data validation checks, and dimensional models designed to be trustworthy, not just fast to ship.</p>
+  <p>Background includes an Active Secret Clearance and an ISO 27001 Lead Auditor certification — I've spent as much time setting the rules data has to follow as I have analyzing it.</p>
+</section>
+
+<section class="wrap">
+  <h2>// Featured Projects</h2>
+  <div class="projects-grid">
+
+    <div class="project-card">
+      <div class="stamp">DWG-001 · GRC DATA VALIDATION</div>
+      <h3>iGRC Data Validation Engine</h3>
+      <p>Automated data quality and governance pipeline enforcing structural integrity and referential integrity for GRC frameworks (ISO 27001, NIST SP 800-53, SOX). Validates naming conventions, isolates anomalies to a stakeholder review log, and loads clean records into a star schema.</p>
+      <div class="arch">python/pandas → validation rules<br>→ duckdb (star schema)<br>→ streamlit scorecard</div>
+      <a class="repo-link" href="https://github.com/dez84/tmobile-igrc-data-validator" target="_blank" rel="noopener">github.com/dez84/tmobile-igrc-data-validator ↗</a>
+    </div>
+
+    <div class="project-card">
+      <div class="stamp">DWG-002 · GITOPS ALERT GOVERNANCE</div>
+      <h3>AlertGuard-Ops</h3>
+      <p>GitOps-driven alert governance engine that blocks non-compliant monitoring configs at the pull request stage — enforcing mandatory metadata, verified ownership, and documented runbooks before an alert can ever reach production.</p>
+      <div class="arch">yaml alert configs → github actions gate<br>→ sqlite state tracking<br>→ auto-compiled alert catalog</div>
+      <a class="repo-link" href="https://github.com/dez84/alertguard-ops" target="_blank" rel="noopener">github.com/dez84/alertguard-ops ↗</a>
+    </div>
+
+    <div class="project-card">
+      <div class="stamp">DWG-003 · FAIR DATA STEWARDSHIP</div>
+      <h3>FAIR Data Stewardship Engine</h3>
+      <p>Embeds data quality profiling and FAIR data principles directly into an ingestion pipeline — auto-generates a structural data dictionary, enforces boundary and constraint rules, and isolates anomalies to an auditable remediation log.</p>
+      <div class="arch">raw data → stewardship pipeline<br>→ duckdb metastore<br>→ streamlit control plane</div>
+      <a class="repo-link" href="https://github.com/dez84/bayer_governance_engine" target="_blank" rel="noopener">github.com/dez84/bayer_governance_engine ↗</a>
+    </div>
+
+  </div>
+</section>
+
+<section class="wrap">
+  <h2>// Skills Legend</h2>
+  <div class="legend">
+    <div class="legend-group">
+      <div class="eyebrow">Data Quality &amp; Validation</div>
+      <ul>
+        <li>Data Quality Profiling &amp; Validation</li>
+        <li>dbt Tests (not-null, unique, referential)</li>
+        <li>STIG-Style Control Tracking</li>
+        <li>Data Cleansing &amp; Remediation</li>
+      </ul>
+    </div>
+    <div class="legend-group">
+      <div class="eyebrow">Governance &amp; Metadata</div>
+      <ul>
+        <li>Metadata Registry Architecture</li>
+        <li>Data Classification Taxonomies</li>
+        <li>Master Data Management</li>
+        <li>Cross-Team Data Standards</li>
+      </ul>
+    </div>
+    <div class="legend-group">
+      <div class="eyebrow">Analytics &amp; Reporting</div>
+      <ul>
+        <li>SQL (T-SQL, PostgreSQL)</li>
+        <li>Power BI — Data Analyst Associate</li>
+        <li>Tableau</li>
+        <li>KPI &amp; Dashboard Development</li>
+      </ul>
+    </div>
+    <div class="legend-group">
+      <div class="eyebrow">Pipelines &amp; Automation</div>
+      <ul>
+        <li>Python (Pandas, REST APIs)</li>
+        <li>dbt / ETL-ELT Pipelines</li>
+        <li>Azure Databricks / Data Factory</li>
+        <li>Terraform</li>
+      </ul>
+    </div>
+    <div class="legend-group">
+      <div class="eyebrow">Compliance</div>
+      <ul>
+        <li>HIPAA / PHI / PII</li>
+        <li>NIST &amp; ISO 27001 Alignment</li>
+        <li>Section 508 Accessibility</li>
+        <li>Active Secret Clearance</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section class="wrap">
+  <h2>// Experience</h2>
+
+  <div class="timeline-item">
+    <div class="dates mono">MAR 2026 —<br>JUN 2026</div>
+    <div>
+      <h4>Data Governance Engineer — TEKsystems (Ensemble Health Partners)</h4>
+      <p>Built metadata catalogs and automated data quality profiling for revenue cycle data across a large-scale Microsoft Purview implementation.</p>
+    </div>
+  </div>
+
+  <div class="timeline-item">
+    <div class="dates mono">NOV 2022 —<br>MAR 2026</div>
+    <div>
+      <h4>Senior Data Analyst / Analytics Engineer — ByteForza Inc (Dept. of the Army)</h4>
+      <p>Built and maintained the metadata registry and data dictionary for 200+ enterprise assets. Ran STIG evaluations and control tracking to support cybersecurity ATO documentation.</p>
+    </div>
+  </div>
+
+  <div class="timeline-item">
+    <div class="dates mono">DEC 2021 —<br>NOV 2022</div>
+    <div>
+      <h4>Systems Integration &amp; Data Support Engineer — Apex Systems (REI)</h4>
+      <p>Root-cause diagnosis across cross-platform systems; Bash automation for recurring data validation.</p>
+    </div>
+  </div>
+
+  <div class="timeline-item">
+    <div class="dates mono">JAN 2019 —<br>DEC 2021</div>
+    <div>
+      <h4>Supply Chain Data Analyst — Nakupuna Companies (Dept. of the Navy)</h4>
+      <p>Data modeling stakeholder for Financial Improvement and Audit Readiness (FIAR) reporting.</p>
+    </div>
+  </div>
+
+  <div class="timeline-item">
+    <div class="dates mono">2004 — 2016</div>
+    <div>
+      <h4>Logistics &amp; Data Operations Engineer — U.S. Army</h4>
+      <p>Authored technical verification standards used to audit 260+ enterprise assets valued above $4M.</p>
+    </div>
+  </div>
+</section>
+
+<footer class="wrap">
+  <div class="eyebrow">// End of Sheet</div>
+  <p style="color:var(--muted)">Open to remote Senior Data Analyst and Data Governance roles.</p>
+  <div class="contact-links">
+    <a href="https://github.com/dez84" target="_blank" rel="noopener">GitHub</a>
+    <a href="https://www.linkedin.com/in/desmoine-smith" target="_blank" rel="noopener">LinkedIn</a>
+    <a href="mailto:dsmith2284@gmail.com">dsmith2284@gmail.com</a>
+  </div>
+  <div class="fine">GRAHAM, WA · ACTIVE SECRET CLEARANCE · REMOTE-OPEN</div>
+</footer>
+
+<script>
+  document.getElementById('rev-date').textContent = 'REV: ' + new Date().toISOString().slice(0,10);
+</script>
+
+</body>
+</html>
