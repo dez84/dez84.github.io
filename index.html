@@ -272,7 +272,7 @@
   <div class="eyebrow">Data Governance · Data Analyst</div>
   <h1>Before you can trust a dashboard, you have to trust the data.</h1>
   <p class="role">Desmoine Smith — data professional across healthcare and federal environments. Active Secret Clearance. ISO 27001 Lead Auditor.</p>
-  <p class="tagline">I work on the layer most dashboards skip: data quality, validation, and metadata standards — the checks that catch bad data before it becomes a wrong answer. Then I build the pipelines and reporting on top of it.</p>
+  <p class="tagline">I work on the layer most dashboards skip: data quality, validation, and metadata standards — the checks that catch bad data before it becomes a wrong answer. Then I build the reporting people actually trust on top of it.</p>
 
   <div class="cta-row">
     <a class="btn primary" href="https://github.com/dez84" target="_blank" rel="noopener">View GitHub ↗</a>
@@ -282,40 +282,41 @@
 
   <div class="schema-wrap">
     <svg class="schema" viewBox="0 0 640 340" fill="none" xmlns="http://www.w3.org/2000/svg">
-      <!-- connecting lines -->
-      <path class="schema-line" d="M 320 170 L 150 60" style="animation-delay:0.1s"/>
-      <path class="schema-line" d="M 320 170 L 490 60" style="animation-delay:0.25s"/>
-      <path class="schema-line" d="M 320 170 L 150 280" style="animation-delay:0.4s"/>
-      <path class="schema-line" d="M 320 170 L 490 280" style="animation-delay:0.55s"/>
-      <path class="schema-line" d="M 320 170 L 320 30" style="animation-delay:0.7s"/>
+      <!-- connecting lines: raw data -> validation gate -> catalog / scorecard / remediation -->
+      <path class="schema-line" d="M 180 170 L 250 170" style="animation-delay:0.1s"/>
+      <path class="schema-line" d="M 325 140 L 325 74" style="animation-delay:0.3s"/>
+      <path class="schema-line" d="M 400 170 L 460 170" style="animation-delay:0.5s"/>
+      <path class="schema-line" d="M 325 200 L 325 256" style="animation-delay:0.7s"/>
 
-      <!-- fact table (center) -->
-      <g class="schema-node fact" style="animation-delay:0.9s">
-        <rect x="255" y="140" width="130" height="60" rx="2" style="animation-delay:0.9s"/>
-        <text x="320" y="165" text-anchor="middle" style="animation-delay:1.1s">fact_metrics</text>
-        <text x="320" y="182" text-anchor="middle" font-size="10" fill="#9FB1C2" style="animation-delay:1.1s">grain: 1 row / event</text>
+      <!-- raw intake -->
+      <g class="schema-node" style="animation-delay:0.9s">
+        <rect x="40" y="148" width="140" height="44" rx="2" style="animation-delay:0.9s"/>
+        <text x="110" y="175" text-anchor="middle" style="animation-delay:1.05s">raw_intake</text>
       </g>
 
-      <!-- dimension tables -->
+      <!-- validation gate (center) -->
       <g class="schema-node" style="animation-delay:1s">
-        <rect x="85" y="30" width="130" height="44" rx="2" style="animation-delay:1s"/>
-        <text x="150" y="57" text-anchor="middle" style="animation-delay:1.15s">dim_market</text>
+        <rect x="250" y="140" width="150" height="60" rx="2" style="animation-delay:1s"/>
+        <text x="325" y="165" text-anchor="middle" style="animation-delay:1.15s">validation_rules</text>
+        <text x="325" y="182" text-anchor="middle" font-size="10" fill="#9FB1C2" style="animation-delay:1.15s">pass / fail gate</text>
       </g>
-      <g class="schema-node" style="animation-delay:1.05s">
-        <rect x="425" y="30" width="130" height="44" rx="2" style="animation-delay:1.05s"/>
-        <text x="490" y="57" text-anchor="middle" style="animation-delay:1.2s">dim_entity</text>
-      </g>
+
+      <!-- metadata catalog (above) -->
       <g class="schema-node" style="animation-delay:1.1s">
-        <rect x="85" y="256" width="130" height="44" rx="2" style="animation-delay:1.1s"/>
-        <text x="150" y="283" text-anchor="middle" style="animation-delay:1.25s">dim_date</text>
+        <rect x="250" y="30" width="150" height="44" rx="2" style="animation-delay:1.1s"/>
+        <text x="325" y="57" text-anchor="middle" style="animation-delay:1.25s">metadata_catalog</text>
       </g>
-      <g class="schema-node" style="animation-delay:1.15s">
-        <rect x="425" y="256" width="130" height="44" rx="2" style="animation-delay:1.15s"/>
-        <text x="490" y="283" text-anchor="middle" style="animation-delay:1.3s">dim_source</text>
+
+      <!-- quality scorecard (right, highlighted -- the trusted output) -->
+      <g class="schema-node fact" style="animation-delay:1.2s">
+        <rect x="460" y="148" width="150" height="44" rx="2" style="animation-delay:1.2s"/>
+        <text x="535" y="175" text-anchor="middle" style="animation-delay:1.35s">quality_scorecard</text>
       </g>
-      <g class="schema-node" style="animation-delay:1.2s">
-        <rect x="255" y="0" width="130" height="34" rx="2" style="animation-delay:1.2s"/>
-        <text x="320" y="21" text-anchor="middle" style="animation-delay:1.35s">dim_owner</text>
+
+      <!-- remediation log (below) -->
+      <g class="schema-node" style="animation-delay:1.3s">
+        <rect x="250" y="256" width="150" height="44" rx="2" style="animation-delay:1.3s"/>
+        <text x="325" y="283" text-anchor="middle" style="animation-delay:1.45s">remediation_log</text>
       </g>
     </svg>
   </div>
@@ -324,7 +325,7 @@
 <section class="about wrap">
   <h2>// About</h2>
   <p>My most recent role was Data Governance Engineer — building metadata catalogs, data quality checks, and classification standards for a large healthcare data environment. That's the thread through most of my work: before a number on a dashboard can be trusted, someone has to validate the data feeding it, define what each field actually means, and catch the bad records before they become a wrong answer.</p>
-  <p>I've built that discipline across healthcare and DoD environments — a data dictionary and metadata registry spanning 200+ enterprise assets, automated data quality profiling and validation scripts, and STIG-style control tracking for a cybersecurity team. I bring the same rigor into the pipelines and dashboards I build on top of that foundation: dbt tests, data validation checks, and dimensional models designed to be trustworthy, not just fast to ship.</p>
+  <p>I've built that discipline across healthcare and DoD environments — a data dictionary and metadata registry spanning 200+ enterprise assets, automated data quality profiling and validation scripts, and STIG-style control tracking for a cybersecurity team. I bring the same rigor into the dashboards and reporting I build on top of that foundation: validation checks, documented data definitions, and models designed to be trustworthy, not just fast to ship.</p>
   <p>Background includes an Active Secret Clearance and an ISO 27001 Lead Auditor certification — I've spent as much time setting the rules data has to follow as I have analyzing it.</p>
 </section>
 
@@ -356,6 +357,22 @@
       <a class="repo-link" href="https://github.com/dez84/bayer_governance_engine" target="_blank" rel="noopener">github.com/dez84/bayer_governance_engine ↗</a>
     </div>
 
+    <div class="project-card">
+      <div class="stamp">DWG-004 · AI GOVERNANCE</div>
+      <h3>AI Governance &amp; Model Risk Engine</h3>
+      <p>Validates AI model documentation against NIST AI RMF (Govern/Map/Measure/Manage), and runs a real fairness audit — the four-fifths rule — on model predictions, catching a planted regional bias a documentation check alone would miss.</p>
+      <div class="arch">model registry → card validation<br>+ NIST AI RMF scorecard<br>+ fairness check (4/5ths rule)</div>
+      <a class="repo-link" href="https://github.com/dez84/ai-governance-engine" target="_blank" rel="noopener">github.com/dez84/ai-governance-engine ↗</a>
+    </div>
+
+    <div class="project-card">
+      <div class="stamp">DWG-005 · WEB CONTENT VALIDATION</div>
+      <h3>Accessibility &amp; SEO Audit Tool</h3>
+      <p>Automated first-pass audit against WCAG 2.1 / Section 508 principles and on-page SEO factors — the same validation discipline applied to data quality, pointed at web content instead. Verified against a test page with 11 planted issues before running on any real site.</p>
+      <div class="arch">html → validation rules<br>+ wcag/508 + seo checks<br>→ scorecard + remediation log</div>
+      <a class="repo-link" href="https://github.com/dez84/web-accessibility-seo-audit" target="_blank" rel="noopener">github.com/dez84/web-accessibility-seo-audit ↗</a>
+    </div>
+
   </div>
 </section>
 
@@ -366,7 +383,7 @@
       <div class="eyebrow">Data Quality &amp; Validation</div>
       <ul>
         <li>Data Quality Profiling &amp; Validation</li>
-        <li>dbt Tests (not-null, unique, referential)</li>
+        <li>Python (Pandas) — Validation Scripting</li>
         <li>STIG-Style Control Tracking</li>
         <li>Data Cleansing &amp; Remediation</li>
       </ul>
@@ -387,15 +404,6 @@
         <li>Power BI — Data Analyst Associate</li>
         <li>Tableau</li>
         <li>KPI &amp; Dashboard Development</li>
-      </ul>
-    </div>
-    <div class="legend-group">
-      <div class="eyebrow">Pipelines &amp; Automation</div>
-      <ul>
-        <li>Python (Pandas, REST APIs)</li>
-        <li>dbt / ETL-ELT Pipelines</li>
-        <li>Azure Databricks / Data Factory</li>
-        <li>Terraform</li>
       </ul>
     </div>
     <div class="legend-group">
